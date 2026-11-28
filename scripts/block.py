@@ -13,8 +13,8 @@ air = Block("Air", "recources/assets/textures/blocks/air.png", 0)
 grass = Block("Grass", "recources/assets/textures/blocks/grass.png", 1)
 dirt = Block("Dirt", "recources/assets/textures/blocks/dirt.png", 2)
 stone = Block("Stone", "recources/assets/textures/blocks/stone.png", 3)
-planks = Block("Planks", "recources/assets/textures/blocks/cobblestone.png", 4)
-cobblestone = Block("Cobblestone", "recources/assets/textures/blocks/planks.png", 5)
+cobblestone = Block("Planks", "recources/assets/textures/blocks/cobblestone.png", 4)
+planks = Block("Cobblestone", "recources/assets/textures/blocks/planks.png", 5)
 
 Blocks = {
 
@@ -22,7 +22,7 @@ Blocks = {
     grass.id: grass,
     dirt.id: dirt,
     stone.id: stone,
-    planks.id: planks,
-    cobblestone.id: cobblestone
+    cobblestone.id: cobblestone,
+    planks.id: planks
 
 }

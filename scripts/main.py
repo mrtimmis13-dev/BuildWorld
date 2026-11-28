@@ -11,6 +11,7 @@ def main():
     set_window("BuildWorld","recources/assets/textures/icon.png")
 
     generate_level()
+    inventory_init()
 
     running = True
 

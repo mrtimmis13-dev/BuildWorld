@@ -1,11 +1,20 @@
 
 from item_slot import *
 from main import *
+from block import *
+from config import *
 
 current_slot = 1
 current_line = 1
-inventory_slots = [2, 2, 3, 1, 5]
+inventory_slots = []
 inventory_y = [0, 0, 0, 0, 0]
+
+def inventory_init():
+    inventory_slots.append(Blocks[GRASS].id)
+    inventory_slots.append(Blocks[DIRT].id)
+    inventory_slots.append(Blocks[STONE].id)
+    inventory_slots.append(Blocks[COBBLESTONE].id)
+    inventory_slots.append(Blocks[DIRT].id)
 
 def inventory_draw():
     global current_slot
