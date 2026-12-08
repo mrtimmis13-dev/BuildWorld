@@ -6,6 +6,7 @@ from inventory import *
 
 def main():
 
+    pygame.mixer.pre_init(44100, -16, 2, 512)  # меньше задержка звука [0.6.2]
     pygame.init()
 
     set_window("BuildWorld","recources/assets/textures/icon.png")
@@ -28,6 +29,8 @@ def main():
         pygame.display.update()
 
         for event in pygame.event.get():
+            if event.type == pygame.VIDEORESIZE:
+                BLOCK_SIZE = WIDTH_SCREEN / 17
             if event.type == pygame.QUIT:
                 save_world()
                 running = False
@@ -47,13 +50,22 @@ def main():
                     set_slot(4)
                 elif event.key == pygame.K_5:
                     set_slot(5)
+                elif event.key == pygame.K_6:
+                    set_slot(6)
 
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:
                     if get_block(get_mouse_pos_x(), get_mouse_pos_y()) == 0:
                         set_block(get_mouse_pos_x(), get_mouse_pos_y(), get_slot())
+                        delete = pygame.mixer.Sound("recources/assets/sounds/Mix.wav")
+                        delete.set_volume(0.5)
+                        delete.play()
                 elif event.button == 3:
-                    set_block(get_mouse_pos_x(), get_mouse_pos_y(), 0)
+                    if get_block(get_mouse_pos_x(), get_mouse_pos_y()) != 0:
+                        set_block(get_mouse_pos_x(), get_mouse_pos_y(), 0)
+                        delete = pygame.mixer.Sound("recources/assets/sounds/Mix.wav")
+                        delete.set_volume(0.5)
+                        delete.play()
                 elif event.button == 2:
                     if get_block(get_mouse_pos_x(), get_mouse_pos_y()) != 0:
                         set_slot(int(get_block(get_mouse_pos_x(), get_mouse_pos_y())))

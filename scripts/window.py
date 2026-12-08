@@ -15,3 +15,8 @@ def get_mouse_pos_x():
 def get_mouse_pos_y():
     mouse_x, mouse_y = pygame.mouse.get_pos()
     return mouse_y // BLOCK_SIZE
+
+def change_size(event):
+    global screen
+    width, height = event.w, event.h
+    screen = pygame.display.set_mode((width, height), pygame.RESIZABLE)

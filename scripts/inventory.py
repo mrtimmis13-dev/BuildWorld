@@ -7,14 +7,16 @@ from config import *
 current_slot = 1
 current_line = 1
 inventory_slots = []
-inventory_y = [0, 0, 0, 0, 0]
+inventory_y = [0, 0, 0, 0, 0, 0]
 
 def inventory_init():
     inventory_slots.append(Blocks[GRASS].id)
     inventory_slots.append(Blocks[DIRT].id)
     inventory_slots.append(Blocks[STONE].id)
     inventory_slots.append(Blocks[COBBLESTONE].id)
-    inventory_slots.append(Blocks[DIRT].id)
+    inventory_slots.append(Blocks[PLANKS].id)
+    inventory_slots.append(Blocks[AIR].id)
+
 
 def inventory_draw():
     global current_slot
