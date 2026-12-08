@@ -58,7 +58,7 @@ def main():
                     if get_block(get_mouse_pos_x(), get_mouse_pos_y()) == 0:
                         set_block(get_mouse_pos_x(), get_mouse_pos_y(), get_slot())
                         delete = pygame.mixer.Sound("recources/assets/sounds/Mix.wav")
-                        delete.set_volume(0.5)
+                        delete.set_volume(0.501)
                         delete.play()
                 elif event.button == 3:
                     if get_block(get_mouse_pos_x(), get_mouse_pos_y()) != 0:
