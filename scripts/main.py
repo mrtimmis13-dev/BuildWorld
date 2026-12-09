@@ -40,25 +40,25 @@ def main():
                     save_world()
                     running = False
                     pygame.quit()
-                if event.key == pygame.K_1:
+                if event.key == pygame.K_1 and get_slot() == 0:
                     set_slot(1)
-                elif event.key == pygame.K_2:
+                elif event.key == pygame.K_2 and get_slot() == 0:
                     set_slot(2)
-                elif event.key == pygame.K_3:
+                elif event.key == pygame.K_3 and get_slot() == 0:
                     set_slot(3)
-                elif event.key == pygame.K_4:
+                elif event.key == pygame.K_4 and get_slot() == 0:
                     set_slot(4)
-                elif event.key == pygame.K_5:
+                elif event.key == pygame.K_5 and get_slot() == 0:
                     set_slot(5)
-                elif event.key == pygame.K_6:
+                elif event.key == pygame.K_6 and get_slot() == 0:
                     set_slot(6)
 
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:
-                    if get_block(get_mouse_pos_x(), get_mouse_pos_y()) == 0:
+                    if get_block(get_mouse_pos_x(), get_mouse_pos_y()) == 0  and get_slot() != 0:
                         set_block(get_mouse_pos_x(), get_mouse_pos_y(), get_slot())
                         delete = pygame.mixer.Sound("recources/assets/sounds/Mix.wav")
-                        delete.set_volume(0.501)
+                        delete.set_volume(0.5)
                         delete.play()
                 elif event.button == 3:
                     if get_block(get_mouse_pos_x(), get_mouse_pos_y()) != 0:
