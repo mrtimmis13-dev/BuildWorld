@@ -43,6 +43,7 @@ def set_slot(slot):
     for i in range(0, len(inventory_y)):
         inventory_y[i] = 0
     inventory_y[slot - 1] = 1
+    print(Blocks[inventory_slots[slot - 1]].name)
 
 def get_slot():
     return current_slot

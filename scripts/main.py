@@ -40,17 +40,17 @@ def main():
                     save_world()
                     running = False
                     pygame.quit()
-                if event.key == pygame.K_1 and get_slot() == 0:
+                if event.key == pygame.K_1:
                     set_slot(1)
-                elif event.key == pygame.K_2 and get_slot() == 0:
+                elif event.key == pygame.K_2:
                     set_slot(2)
-                elif event.key == pygame.K_3 and get_slot() == 0:
+                elif event.key == pygame.K_3:
                     set_slot(3)
-                elif event.key == pygame.K_4 and get_slot() == 0:
+                elif event.key == pygame.K_4:
                     set_slot(4)
-                elif event.key == pygame.K_5 and get_slot() == 0:
+                elif event.key == pygame.K_5:
                     set_slot(5)
-                elif event.key == pygame.K_6 and get_slot() == 0:
+                elif event.key == pygame.K_6:
                     set_slot(6)
 
             if event.type == pygame.MOUSEBUTTONDOWN:

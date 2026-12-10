@@ -1,28 +1,24 @@
 import pygame
 
+from json_handler import *
 from config import *
 
 class Block:
-    def __init__(self, name, texture, block_id):
+    def __init__(self, file):
         square = pygame.Surface((32, 32))
         square.fill((0, 255, 0))
-        self.texture = pygame.transform.scale(pygame.image.load(texture), (BLOCK_SIZE, BLOCK_SIZE))
-        self.id = block_id
-
-air = Block("Air", "recources/assets/textures/blocks/air.png", 0)
-grass = Block("Grass", "recources/assets/textures/blocks/grass.png", 1)
-dirt = Block("Dirt", "recources/assets/textures/blocks/dirt.png", 2)
-stone = Block("Stone", "recources/assets/textures/blocks/stone.png", 3)
-cobblestone = Block("Planks", "recources/assets/textures/blocks/cobblestone.png", 4)
-planks = Block("Cobblestone", "recources/assets/textures/blocks/planks.png", 5)
+        self.name = get_name(file)
+        full_texture = os.path.join("recources/assets/textures/blocks/", get_texture(file))
+        self.texture = pygame.transform.scale(pygame.image.load(full_texture), (BLOCK_SIZE, BLOCK_SIZE))
+        self.id = get_id(file)
 
 Blocks = {
 
-    air.id: air,
-    grass.id: grass,
-    dirt.id: dirt,
-    stone.id: stone,
-    cobblestone.id: cobblestone,
-    planks.id: planks
+    get_id("air.json"): Block("air.json"),
+    get_id("grass.json"): Block("grass.json"),
+    get_id("dirt.json"): Block("dirt.json"),
+    get_id("stone.json"): Block("stone.json"),
+    get_id("cobblestone.json"): Block("cobblestone.json"),
+    get_id("planks.json"): Block("planks.json")
 
 }
