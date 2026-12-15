@@ -3,6 +3,7 @@ import pygame
 from json_handler import *
 from config import *
 
+
 class Block:
     def __init__(self, file):
         square = pygame.Surface((32, 32))
@@ -12,13 +13,17 @@ class Block:
         self.texture = pygame.transform.scale(pygame.image.load(full_texture), (BLOCK_SIZE, BLOCK_SIZE))
         self.id = get_id(file)
 
-Blocks = {
+Blocks = { }
 
-    get_id("air.json"): Block("air.json"),
-    get_id("grass.json"): Block("grass.json"),
-    get_id("dirt.json"): Block("dirt.json"),
-    get_id("stone.json"): Block("stone.json"),
-    get_id("cobblestone.json"): Block("cobblestone.json"),
-    get_id("planks.json"): Block("planks.json")
+def register_block(file):
+    Blocks[get_id(file)] = Block(file)
 
-}
+register_block("air.json")
+register_block("grass.json")
+register_block("dirt.json")
+register_block("stone.json")
+register_block("cobblestone.json")
+register_block("planks.json")
+
+
+
