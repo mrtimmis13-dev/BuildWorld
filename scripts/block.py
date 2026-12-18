@@ -1,8 +1,10 @@
+import pathlib
+
 import pygame
 
 from json_handler import *
 from config import *
-
+from pathlib import Path
 
 class Block:
     def __init__(self, file):
@@ -18,12 +20,20 @@ Blocks = { }
 def register_block(file):
     Blocks[get_id(file)] = Block(file)
 
-register_block("air.json")
-register_block("grass.json")
-register_block("dirt.json")
-register_block("stone.json")
-register_block("cobblestone.json")
-register_block("planks.json")
+def register_blocks():
+    folder = Path("recources/data/blocks")
+    files_data = {}
+    for path in folder.iterdir():
+        if path.is_file():
+            files_data[path.name] = path.read_text(encoding="utf-8")
 
+    # Пример использования:
+    for name, content in files_data.items():
+        register_block(name)
+        print(f"Файл: {name}")
 
+def get_block_name(block_id):
+    return Blocks[block_id].name
 
+def get_blocks():
+    return len(Blocks)

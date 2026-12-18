@@ -15,7 +15,7 @@ def inventory_init():
     inventory_slots.append(Blocks[3].id)
     inventory_slots.append(Blocks[4].id)
     inventory_slots.append(Blocks[5].id)
-    inventory_slots.append(Blocks[0].id)
+    inventory_slots.append(Blocks[6].id)
 
 
 def inventory_draw():

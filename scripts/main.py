@@ -1,20 +1,27 @@
+import pygame
 
 from level_gen import *
 from level import *
 from cursor import *
 from inventory import *
+from scripts.gui import gui_init
+from text import *
 
 def main():
 
     pygame.mixer.pre_init(44100, -16, 2, 512)  # меньше задержка звука [0.6.2]
     pygame.init()
 
+    register_blocks()
+
     set_window("BuildWorld","recources/assets/textures/icon.png")
 
     generate_level()
     inventory_init()
 
+
     running = True
+    gui_draw = True
 
     set_slot(1)
 
@@ -24,7 +31,7 @@ def main():
         generate()
         cursor()
 
-        inventory_draw()
+        gui_init(gui_draw)
 
         pygame.display.update()
 
@@ -52,6 +59,9 @@ def main():
                     set_slot(5)
                 elif event.key == pygame.K_6:
                     set_slot(6)
+                elif event.key == pygame.K_F1:
+                    gui_draw = not gui_draw
+                    print(gui_draw)
 
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:
