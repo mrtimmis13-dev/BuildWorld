@@ -1,4 +1,3 @@
-import pathlib
 
 import pygame
 
@@ -34,6 +33,9 @@ def register_blocks():
 
 def get_block_name(block_id):
     return Blocks[block_id].name
+
+def get_block_id(block_name):
+    return Blocks[block_name].name
 
 def get_blocks():
     return len(Blocks)

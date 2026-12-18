@@ -10,12 +10,12 @@ inventory_slots = []
 inventory_y = [0, 0, 0, 0, 0, 0]
 
 def inventory_init():
-    inventory_slots.append(Blocks[1].id)
-    inventory_slots.append(Blocks[2].id)
-    inventory_slots.append(Blocks[3].id)
-    inventory_slots.append(Blocks[4].id)
-    inventory_slots.append(Blocks[5].id)
-    inventory_slots.append(Blocks[6].id)
+    inventory_slots.append(Blocks[get_inventory(0)].id)
+    inventory_slots.append(Blocks[get_inventory(1)].id)
+    inventory_slots.append(Blocks[get_inventory(2)].id)
+    inventory_slots.append(Blocks[get_inventory(3)].id)
+    inventory_slots.append(Blocks[get_inventory(4)].id)
+    inventory_slots.append(Blocks[get_inventory(5)].id)
 
 
 def inventory_draw():

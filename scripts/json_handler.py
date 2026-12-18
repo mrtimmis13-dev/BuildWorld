@@ -16,3 +16,10 @@ def get_texture(file):
 
 def get_id(file):
     return get_json(file)["id"]
+
+def get_inventory(slot):
+    full_file = os.path.join("recources/data/gui/inventory.json")
+    with open(full_file, "r") as json_file:
+        data = json.load(json_file)
+
+    return data["inventory"][slot]

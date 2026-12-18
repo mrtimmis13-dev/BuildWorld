@@ -1,4 +1,3 @@
-import pygame
 
 from level_gen import *
 from level import *
@@ -6,6 +5,7 @@ from cursor import *
 from inventory import *
 from scripts.gui import gui_init
 from text import *
+from sound import *
 
 def main():
 
@@ -14,7 +14,7 @@ def main():
 
     register_blocks()
 
-    set_window("BuildWorld","recources/assets/textures/icon.png")
+    set_window("BuildWorld","icon.png")
 
     generate_level()
     inventory_init()
@@ -36,8 +36,6 @@ def main():
         pygame.display.update()
 
         for event in pygame.event.get():
-            if event.type == pygame.VIDEORESIZE:
-                BLOCK_SIZE = WIDTH_SCREEN / 17
             if event.type == pygame.QUIT:
                 save_world()
                 running = False
@@ -61,21 +59,16 @@ def main():
                     set_slot(6)
                 elif event.key == pygame.K_F1:
                     gui_draw = not gui_draw
-                    print(gui_draw)
 
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:
                     if get_block(get_mouse_pos_x(), get_mouse_pos_y()) == 0  and get_slot() != 0:
                         set_block(get_mouse_pos_x(), get_mouse_pos_y(), get_slot())
-                        delete = pygame.mixer.Sound("recources/assets/sounds/Mix.wav")
-                        delete.set_volume(0.5)
-                        delete.play()
+                        play_sound("Mix.wav")
                 elif event.button == 3:
                     if get_block(get_mouse_pos_x(), get_mouse_pos_y()) != 0:
                         set_block(get_mouse_pos_x(), get_mouse_pos_y(), 0)
-                        delete = pygame.mixer.Sound("recources/assets/sounds/Mix.wav")
-                        delete.set_volume(0.5)
-                        delete.play()
+                        play_sound("Mix.wav")
                 elif event.button == 2:
                     if get_block(get_mouse_pos_x(), get_mouse_pos_y()) != 0:
                         set_slot(int(get_block(get_mouse_pos_x(), get_mouse_pos_y())))
