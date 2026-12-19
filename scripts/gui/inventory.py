@@ -1,8 +1,7 @@
 
-from item_slot import *
-from main import *
-from block import *
-from config import *
+from scripts.gui.item_slot import *
+from scripts.level.blocks.block import *
+from scripts.window import *
 
 current_slot = 1
 current_line = 1

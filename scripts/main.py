@@ -1,8 +1,8 @@
-
-from level_gen import *
-from cursor import *
-from gui import gui_init
-from contoller import *
+from scripts.gui.cursor import *
+from scripts.gui.gui import *
+from scripts.controller.contoller import *
+from scripts.gui.inventory import *
+from scripts.level.level_gen import *
 
 def main():
 

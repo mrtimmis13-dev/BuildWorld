@@ -1,12 +1,8 @@
 import numpy as np
-import pygame
-import numpy
 
-from scripts import block
-from window import *
-from block import *
-from config import *
-from level_gen import *
+from scripts.window import *
+from scripts.level.blocks.block import *
+from scripts.config import *
 
 level = np.zeros(204)
 

@@ -1,5 +1,9 @@
-from inventory import *
-from text import *
+from scripts.gui.inventory import *
+from scripts.gui.text import *
+
+from scripts.level.level import *
+from scripts.level.blocks.block import *
+from scripts.window import *
 
 def gui_init(view):
     if view:

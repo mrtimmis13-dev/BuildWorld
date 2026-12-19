@@ -1,8 +1,8 @@
 
 import pygame
 
-from json_handler import *
-from config import *
+from scripts.json.json_handler import *
+from scripts.config import *
 from pathlib import Path
 
 class Block:

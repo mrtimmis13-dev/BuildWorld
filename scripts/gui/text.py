@@ -1,6 +1,6 @@
-
 import pygame
-from window import *
+
+from scripts.window import *
 
 def text_draw(title, x, y):
     text = pygame.font.SysFont("arial", 30)

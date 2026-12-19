@@ -1,7 +1,7 @@
 
-from level import *
-from inventory import *
-from sound import *
+from scripts.level.level import *
+from scripts.gui.inventory import *
+from scripts.sound.sound import *
 
 def controller():
     for event in pygame.event.get():

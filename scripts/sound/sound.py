@@ -1,6 +1,6 @@
 import pygame
 
-from config import *
+from scripts.config import *
 
 pygame.mixer.pre_init(44100, -16, 2, 512)  # меньше задержка звука [0.6.2]
 
